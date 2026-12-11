@@ -1,0 +1,4 @@
+本目录包含 Chromium headless shell（Playwright 构建，Chromium 136）。
+Chromium 以 BSD 风格许可证开源，版权归 The Chromium Authors 所有。
+来源：Playwright 浏览器包 chromium_headless_shell-1169。
+仅用于在 NAS 上渲染远程浏览器画面；不包含 Google Chrome 专有组件。

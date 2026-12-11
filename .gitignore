@@ -1,0 +1,23 @@
+# build outputs
+dist/
+release/
+*.fpk
+*.fpk.sha256
+
+# local test/runtime
+work/
+node_modules/
+browsers/
+shots/
+*.log
+
+# Chromium binary is distributed via release/build script, not Git
+app/browser/*
+!app/browser/NOTICE.txt
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

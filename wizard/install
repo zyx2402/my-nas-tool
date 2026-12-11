@@ -1,0 +1,35 @@
+[
+    {
+        "stepTitle": "浏览器配置",
+        "items": [
+            {
+                "type": "tips",
+                "helpText": "浏览器会自动识别打开它的终端设备（手机、平板、电脑、电视），并切换到对应布局。服务端口固定为 18760，无需配置；如该端口被占用，请修改 manifest 的入口端口后重新打包。"
+            },
+            {
+                "type": "select",
+                "field": "wizard_search",
+                "label": "默认搜索引擎",
+                "initValue": "bing",
+                "helpText": "地址栏输入的不是网址时，使用该搜索引擎检索。安装后仍可在设置中修改。",
+                "options": [
+                    { "label": "必应", "value": "bing" },
+                    { "label": "百度", "value": "baidu" },
+                    { "label": "谷歌", "value": "google" }
+                ]
+            },
+            {
+                "type": "select",
+                "field": "wizard_theme",
+                "label": "默认外观",
+                "initValue": "auto",
+                "helpText": "auto 跟随系统深浅色，也可固定为浅色或深色。安装后仍可在设置中修改。",
+                "options": [
+                    { "label": "跟随系统", "value": "auto" },
+                    { "label": "浅色", "value": "light" },
+                    { "label": "深色", "value": "dark" }
+                ]
+            }
+        ]
+    }
+]

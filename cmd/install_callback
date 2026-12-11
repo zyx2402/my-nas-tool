@@ -1,0 +1,10 @@
+#!/bin/bash
+# 安装后初始化运行目录。
+set -u
+VAR_DIR="${TRIM_PKGVAR:-/tmp/fn-browser}"
+mkdir -p "$VAR_DIR" 2>/dev/null || true
+chmod 755 "$VAR_DIR" 2>/dev/null || true
+if [ -f "${TRIM_TEMP_LOGFILE:-}" ]; then
+    echo "浏览器已安装，入口端口 18760" >> "$TRIM_TEMP_LOGFILE" 2>/dev/null || true
+fi
+exit 0

@@ -1,0 +1,5 @@
+#!/bin/bash
+# 卸载前先停止服务。
+SELF_DIR="$(cd "$(dirname "$BASH_SOURCE")" && pwd)"
+"$SELF_DIR/main" stop >/dev/null 2>&1 || true
+exit 0

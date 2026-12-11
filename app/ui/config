@@ -1,0 +1,20 @@
+{
+    ".url": {
+        "fn-browser.Application": {
+            "title": "浏览器",
+            "desc": "自动识别终端设备并自适应排版的浏览器",
+            "icon": "images/icon_{0}.png",
+            "type": "iframe",
+            "gatewayPrefix": "/app/fn-browser",
+            "gatewaySocket": "app.sock",
+            "url": "/app/fn-browser/",
+            "allUsers": false,
+            "control": {
+                "accessPerm": "readonly",
+                "portPerm": "hidden",
+                "pathPerm": "hidden",
+                "fullUrlPerm": "hidden"
+            }
+        }
+    }
+}

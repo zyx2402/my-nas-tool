@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-layout="desktop" data-font="100">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="浏览器：自动识别手机、平板、电脑与电视终端，并自适应排版的浏览器式 Web 门户。">
+  <title>浏览器</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="浏览器">
+  <link rel="manifest" href="assets/manifest.webmanifest">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/boot.js"></script>
+</head>
+<body data-view="home">
+  <a class="skip-link" href="#main" data-i18n="skip">跳到主内容</a>
+
+  <div class="app" id="app">
+    <aside class="sidebar" aria-label="侧边栏">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2dd4bf"></stop>
+                <stop offset="1" stop-color="#2563eb"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#bg)"></rect>
+            <circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="2.2" opacity=".95"></circle>
+            <ellipse cx="24" cy="24" rx="5.5" ry="13" fill="none" stroke="#fff" stroke-width="1.8" opacity=".85"></ellipse>
+            <path d="M11.5 24h25M13.4 17.6h21.2M13.4 30.4h21.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".85"></path>
+            <circle cx="34.5" cy="13.5" r="3.4" fill="#fff" opacity=".95"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong data-i18n="appName">浏览器</strong>
+          <small data-i18n="tagline">自动识别终端 · 自适应排版</small>
+        </span>
+      </div>
+
+      <nav class="nav" aria-label="主导航">
+        <a class="nav-item" href="#/home" data-nav="home">
+          <svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg>
+          <span data-i18n="navHome">首页</span>
+        </a>
+        <a class="nav-item" href="#/bookmarks" data-nav="bookmarks">
+          <svg class="ico" aria-hidden="true"><use href="#i-star"></use></svg>
+          <span data-i18n="navBookmarks">书签</span>
+        </a>
+        <a class="nav-item" href="#/history" data-nav="history">
+          <svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg>
+          <span data-i18n="navHistory">历史</span>
+        </a>
+        <a class="nav-item" href="#/translate" data-nav="translate">
+          <svg class="ico" aria-hidden="true"><use href="#i-translate"></use></svg>
+          <span data-i18n="navTranslate">翻译</span>
+        </a>
+        <a class="nav-item" href="#/remote" data-nav="remote">
+          <svg class="ico" aria-hidden="true"><use href="#i-globe"></use></svg>
+          <span data-i18n="navRemote">远程</span>
+        </a>
+        <a class="nav-item" href="#/device" data-nav="device">
+          <svg class="ico" aria-hidden="true"><use href="#i-device"></use></svg>
+          <span data-i18n="navDevice">终端</span>
+        </a>
+        <a class="nav-item" href="#/settings" data-nav="settings">
+          <svg class="ico" aria-hidden="true"><use href="#i-settings"></use></svg>
+          <span data-i18n="navSettings">设置</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="btn btn-primary btn-block" type="button" data-action="new-tab">
+          <svg class="ico" aria-hidden="true"><use href="#i-plus"></use></svg>
+          <span data-i18n="newTab">新标签页</span>
+        </button>
+        <div class="device-chip" id="sidebar-device"></div>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <div class="topbar-row">
+        <button class="icon-btn only-phone" type="button" data-action="open-nav" aria-label="打开导航">
+          <svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+        <form class="omnibox" id="omnibox-form" role="search" autocomplete="off">
+          <span class="omnibox-globe" aria-hidden="true">
+            <svg class="ico"><use href="#i-globe"></use></svg>
+          </span>
+          <input id="omnibox" name="q" type="text" inputmode="url" enterkeyhint="go"
+                 autocapitalize="off" autocorrect="off" spellcheck="false"
+                 data-i18n-placeholder="omniboxPlaceholder" placeholder="输入网址或搜索内容">
+          <button class="omnibox-go" type="submit" aria-label="前往">
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+        </form>
+        <div class="topbar-actions">
+          <button class="icon-btn only-tablet" type="button" data-action="new-tab" aria-label="新标签页">
+            <svg class="ico" aria-hidden="true"><use href="#i-plus"></use></svg>
+          </button>
+          <button class="icon-btn star-btn" id="star-btn" type="button" data-action="bookmark-current" aria-pressed="false" aria-label="收藏" title="收藏">
+            <svg class="ico" aria-hidden="true"><use href="#i-star"></use></svg>
+          </button>
+          <button class="icon-btn theme-btn" type="button" data-action="toggle-theme" aria-label="切换主题" title="切换主题">
+            <svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+            <svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          </button>
+          <button class="icon-btn only-wide" type="button" data-action="open-nav" aria-label="菜单" title="菜单">
+            <svg class="ico" aria-hidden="true"><use href="#i-more"></use></svg>
+          </button>
+          <button class="icon-btn only-phone" type="button" data-action="open-tabs" aria-label="标签页">
+            <svg class="ico" aria-hidden="true"><use href="#i-tabs"></use></svg>
+            <span class="tab-count" id="tab-count" hidden>1</span>
+          </button>
+        </div>
+      </div>
+      <div class="tabstrip" id="tabstrip" role="tablist" aria-label="标签页"></div>
+    </header>
+
+    <main class="main" id="main" tabindex="-1">
+      <section class="view" id="view-home" data-view="home" hidden></section>
+      <section class="view" id="view-bookmarks" data-view="bookmarks" hidden></section>
+      <section class="view" id="view-history" data-view="history" hidden></section>
+      <section class="view" id="view-translate" data-view="translate" hidden></section>
+      <section class="view" id="view-remote" data-view="remote" hidden></section>
+      <section class="view" id="view-device" data-view="device" hidden></section>
+      <section class="view" id="view-settings" data-view="settings" hidden></section>
+      <section class="view" id="view-selftest" data-view="selftest" hidden></section>
+      <section class="view view-viewer" id="view-viewer" data-view="viewer" hidden>
+        <div class="viewer-notice" id="viewer-notice" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>
+          <span id="viewer-notice-text"></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-action="open-external" data-i18n="openExternal">新标签打开</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-action="dismiss-notice" data-i18n="gotIt">知道了</button>
+        </div>
+        <div class="viewer-stage">
+          <iframe id="viewer-frame" title="网页内容" allow="fullscreen; autoplay; clipboard-read; clipboard-write"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals"></iframe>
+          <div class="viewer-loading" id="viewer-loading" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <p data-i18n="loadingPage">正在加载页面…</p>
+          </div>
+          <div class="viewer-empty" id="viewer-empty" hidden></div>
+        </div>
+        <div class="viewer-hint" id="viewer-hint" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>
+          <span data-i18n="embedHint">部分站点禁止被嵌入显示。若页面空白，请使用“新标签打开”。</span>
+          <button class="btn btn-ghost btn-sm" type="button" data-action="open-external" data-i18n="openExternal">新标签打开</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-action="dismiss-hint" data-i18n="gotIt">知道了</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottomnav" aria-label="底部导航">
+      <a class="bottom-item" href="#/home" data-nav="home">
+        <svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg>
+        <span data-i18n="navHome">首页</span>
+      </a>
+      <a class="bottom-item" href="#/bookmarks" data-nav="bookmarks">
+        <svg class="ico" aria-hidden="true"><use href="#i-star"></use></svg>
+        <span data-i18n="navBookmarks">书签</span>
+      </a>
+      <button class="bottom-item" type="button" data-action="new-tab">
+        <span class="bottom-fab"><svg class="ico" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+        <span data-i18n="newTab">新标签</span>
+      </button>
+      <a class="bottom-item" href="#/device" data-nav="device">
+        <svg class="ico" aria-hidden="true"><use href="#i-device"></use></svg>
+        <span data-i18n="navDevice">终端</span>
+      </a>
+      <a class="bottom-item" href="#/settings" data-nav="settings">
+        <svg class="ico" aria-hidden="true"><use href="#i-settings"></use></svg>
+        <span data-i18n="navSettings">设置</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="boot" id="boot">
+    <div class="boot-inner">
+      <span class="boot-logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="56" height="56">
+          <defs>
+            <linearGradient id="bootGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2dd4bf"></stop>
+              <stop offset="1" stop-color="#2563eb"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#bootGrad)"></rect>
+          <circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="2.2"></circle>
+          <path d="M11.5 24h25M13.4 17.6h21.2M13.4 30.4h21.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </span>
+      <p class="boot-title">浏览器</p>
+      <p class="boot-sub" id="boot-sub">正在识别你的终端设备…</p>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toast-host" role="status" aria-live="polite"></div>
+  <div class="sheet-host" id="sheet-host"></div>
+  <div class="dialog-host" id="dialog-host"></div>
+
+  <noscript>
+    <div class="noscript">浏览器需要启用 JavaScript 才能识别终端并自适应排版。</div>
+  </noscript>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.8V20a1 1 0 0 0 1 1H9.5v-5.5h5V21h3a1 1 0 0 0 1-1V9.8"></path></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8Z"></path></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 7.4V12l3.2 2"></path></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><rect x="3.2" y="4.5" width="17.6" height="12" rx="2.2"></rect><path d="M8.5 20.2h7M12 16.5v3.7"></path></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"></circle><path d="M12 3.2v2.4M12 18.4v2.4M4.8 12H2.4M21.6 12h-2.4M6.9 6.9 5.2 5.2M18.8 18.8l-1.7-1.7M17.1 6.9l1.7-1.7M5.2 18.8l1.7-1.7"></path></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 4.5 4.5"></path></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"></circle><path d="M3.6 12h16.8M12 3.4c2.2 2.4 3.4 5.3 3.4 8.6S14.2 18.2 12 20.6C9.8 18.2 8.6 15.3 8.6 12S9.8 5.8 12 3.4Z"></path></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"></path></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"></path></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"></path></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"></path><path d="M20 4.5V9h-4.5"></path></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10"></path><path d="M19.5 4.5 11 13"></path><path d="M18 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5.5"></path></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.5M6.5 6.5l.9 13a1 1 0 0 0 1 .9h7.2a1 1 0 0 0 1-.9l.9-13"></path><path d="M10 10.5v6M14 10.5v6"></path></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.2 8.8a2.1 2.1 0 0 0-3-3L5 17v3Z"></path><path d="m14.5 7.5 3 3"></path></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2 5.8 5.8M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13.5A8.2 8.2 0 0 1 10.5 4 8.4 8.4 0 1 0 20 13.5Z"></path></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"></path></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21 20H3Z"></path><path d="M12 9.5v4.6M12 17.2v.2"></path></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 10.6v6M12 7.4v.2"></path></symbol>
+    <symbol id="i-tabs" viewBox="0 0 24 24"><rect x="3" y="6" width="8" height="7" rx="1.4"></rect><rect x="13" y="6" width="8" height="7" rx="1.4"></rect><path d="M3 16h18M3 19h18"></path></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.2" cy="12" r="1.7" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"></circle><circle cx="18.8" cy="12" r="1.7" fill="currentColor" stroke="none"></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M3.5 6.5h8M7.5 4v2.5c0 3.2-1.7 5.9-4 7.5M5 10c1.2 1.7 3 3.2 5.2 4.2"></path><path d="M12.5 20l4-10 4 10M14.2 16h4.6"></path></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"></path></symbol>
+    <symbol id="i-compress" viewBox="0 0 24 24"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"></path></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"></rect></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><path d="M4 5h16M4 12h7M4 19h16"></path><path d="m13.5 10 6.5 6.5-2.6 2.6L11 12.6Z"></path></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"></path></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4.5 19.5h15"></path></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19.5 6v6c0 4.3-3 7.4-7.5 8.8C7.5 19.4 4.5 16.3 4.5 12V6Z"></path><path d="m8.8 12 2.2 2.2 4.4-4.4"></path></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.8 8.6a14 14 0 0 1 18.4 0M5.8 12.3a9.5 9.5 0 0 1 12.4 0M9 16a4.8 4.8 0 0 1 6 0"></path><circle cx="12" cy="19" r="1"></circle></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.4"></rect><path d="M10.8 5.2h2.4M11.2 18.8h1.6"></path></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"></rect><path d="M11 18.2h2"></path></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="2.8" y="4.2" width="18.4" height="12.2" rx="2"></rect><path d="M8.8 20.2h6.4M12 16.4v3.8"></path></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3.2" y="5" width="17.6" height="12" rx="2.2"></rect><path d="M9.5 20.2h5M12 17v3.2"></path></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="10.2" rx="2.2"></rect><path d="M8 10V7.6a4 4 0 0 1 8 0V10"></path></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"></path></symbol>
+  </svg>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

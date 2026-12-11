@@ -1,0 +1,5 @@
+#!/bin/bash
+# 设置变更后重启服务，使向导中的默认搜索引擎与主题生效。
+SELF_DIR="$(cd "$(dirname "$BASH_SOURCE")" && pwd)"
+"$SELF_DIR/main" restart >/dev/null 2>&1 || true
+exit 0

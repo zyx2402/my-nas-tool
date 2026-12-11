@@ -1,0 +1,4 @@
+#!/bin/bash
+SELF_DIR="$(cd "$(dirname "$BASH_SOURCE")" && pwd)"
+"$SELF_DIR/main" start >/dev/null 2>&1 || true
+exit 0

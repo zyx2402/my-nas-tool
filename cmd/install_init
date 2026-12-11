@@ -1,0 +1,6 @@
+#!/bin/bash
+# 安装前检查：浏览器只需要系统自带的 python3（标准库），不安装任何第三方依赖。
+if ! command -v python3 >/dev/null 2>&1 && [ ! -x /usr/bin/python3 ]; then
+    echo "未找到 python3，浏览器将无法启动" >&2
+fi
+exit 0

@@ -1,0 +1,202 @@
+#!/bin/bash
+# 浏览器（fn-browser）生命周期脚本：start / stop / status / restart
+set -u
+
+SELF_DIR="$(cd "$(dirname "$BASH_SOURCE")" && pwd)"
+PKG_ROOT="$(cd "$SELF_DIR/.." && pwd)"
+VAR_DIR="${TRIM_PKGVAR:-$PKG_ROOT/var}"
+LOG_FILE="$VAR_DIR/fn-browser.log"
+PID_FILE="$VAR_DIR/fn-browser.pid"
+
+PORT="${wizard_port:-18760}"
+HOST="${wizard_host:-0.0.0.0}"
+SOCKET="${TRIM_APPDEST:-$PKG_ROOT}/app.sock"
+SEARCH="${wizard_search:-bing}"
+THEME="${wizard_theme:-auto}"
+
+mkdir -p "$VAR_DIR" 2>/dev/null || true
+
+log_msg() {
+    printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >> "$LOG_FILE" 2>/dev/null || true
+}
+
+rotate_log() {
+    if [ -f "$LOG_FILE" ] && [ "$(stat -c %s "$LOG_FILE" 2>/dev/null || echo 0)" -gt 2097152 ]; then
+        mv "$LOG_FILE" "$LOG_FILE.1" 2>/dev/null || true
+    fi
+}
+
+find_www() {
+    local cand
+    for cand in "${TRIM_APPDEST:-}/www" "${PKG_ROOT}/app/www" "${PKG_ROOT}/www"; do
+        if [ -f "$cand/index.html" ]; then
+            printf '%s' "$cand"
+            return 0
+        fi
+    done
+    return 1
+}
+
+find_server() {
+    local base
+    base="$(dirname "$WWW")"
+    if [ -f "$base/server/server.py" ]; then
+        printf '%s' "$base/server/server.py"
+        return 0
+    fi
+    if [ -f "${TRIM_APPDEST:-}/server/server.py" ]; then
+        printf '%s' "${TRIM_APPDEST}/server/server.py"
+        return 0
+    fi
+    if [ -f "$PKG_ROOT/app/server/server.py" ]; then
+        printf '%s' "$PKG_ROOT/app/server/server.py"
+        return 0
+    fi
+    return 1
+}
+
+PYTHON_BIN="$(command -v python3 2>/dev/null || true)"
+if [ -z "$PYTHON_BIN" ] && [ -x /usr/bin/python3 ]; then
+    PYTHON_BIN=/usr/bin/python3
+fi
+
+WWW="$(find_www || true)"
+SERVER_PY="$(find_server || true)"
+
+read_pid() {
+    [ -r "$PID_FILE" ] && head -n 1 "$PID_FILE" | tr -d '[:space:]'
+}
+
+pid_alive() {
+    local pid="$1"
+    [ -n "$pid" ] || return 1
+    if [ -r "/proc/$pid/stat" ]; then
+        local state
+        state="$(awk '{print $3}' "/proc/$pid/stat" 2>/dev/null)"
+        case "$state" in
+            Z|X) return 1 ;;
+        esac
+    fi
+    kill -0 "$pid" 2>/dev/null
+}
+
+port_open() {
+    "$PYTHON_BIN" - "$PORT" <<'PY' 2>/dev/null
+import socket, sys
+s = socket.socket()
+s.settimeout(0.4)
+try:
+    s.connect(("127.0.0.1", int(sys.argv[1])))
+except OSError:
+    sys.exit(1)
+finally:
+    s.close()
+PY
+}
+
+start_app() {
+    local pid i
+    pid="$(read_pid || true)"
+    if pid_alive "$pid"; then
+        log_msg "服务已在运行 (pid $pid)"
+        return 0
+    fi
+    rm -f "$PID_FILE"
+
+    if [ -z "$PYTHON_BIN" ] || [ ! -x "$PYTHON_BIN" ]; then
+        log_msg "未找到 python3，无法启动"
+        echo "未找到 python3，无法启动浏览器" >&2
+        return 1
+    fi
+    if [ -z "$WWW" ] || [ -z "$SERVER_PY" ]; then
+        log_msg "应用文件不完整 (www=$WWW, server=$SERVER_PY)"
+        echo "应用文件不完整，请重新安装" >&2
+        return 1
+    fi
+    if port_open; then
+        log_msg "端口 $PORT 已被占用"
+        echo "端口 $PORT 已被占用，请释放该端口或修改应用入口端口后重新打包安装。" >&2
+        return 1
+    fi
+
+    rotate_log
+    log_msg "启动服务 $HOST:$PORT，socket $SOCKET，站点目录 $WWW"
+    FNB_SEARCH="$SEARCH" FNB_THEME="$THEME" FNB_VAR="$VAR_DIR" nohup "$PYTHON_BIN" -u "$SERVER_PY" --host "$HOST" --port "$PORT" --unix-socket "$SOCKET" --root "$WWW" --log "$LOG_FILE" >> "$LOG_FILE" 2>&1 &
+    pid="$!"
+    printf '%s' "$pid" > "$PID_FILE"
+
+    i=0
+    while [ "$i" -lt 40 ]; do
+        if port_open; then
+            if [ -S "$SOCKET" ]; then
+                log_msg "启动成功 (pid $pid, socket $SOCKET)"
+            else
+                log_msg "启动成功 (pid $pid)，但 socket 未创建: $SOCKET"
+            fi
+            return 0
+        fi
+        if ! pid_alive "$pid"; then
+            break
+        fi
+        sleep 0.25
+        i=$((i + 1))
+    done
+
+    log_msg "启动失败，最近日志："
+    tail -n 30 "$LOG_FILE" >&2 2>/dev/null || true
+    if pid_alive "$pid"; then
+        kill -TERM "$pid" 2>/dev/null || true
+    fi
+    rm -f "$PID_FILE" "$SOCKET"
+    echo "浏览器启动失败，请查看日志：$LOG_FILE" >&2
+    return 1
+}
+
+stop_app() {
+    local pid i
+    pid="$(read_pid || true)"
+    if ! pid_alive "$pid"; then
+        rm -f "$PID_FILE"
+        log_msg "服务未运行"
+        return 0
+    fi
+    log_msg "停止服务 (pid $pid)"
+    kill -TERM "$pid" 2>/dev/null || true
+    i=0
+    while pid_alive "$pid" && [ "$i" -lt 20 ]; do
+        sleep 0.25
+        i=$((i + 1))
+    done
+    if pid_alive "$pid"; then
+        kill -KILL "$pid" 2>/dev/null || true
+        sleep 0.5
+    fi
+    rm -f "$PID_FILE" "$SOCKET"
+    return 0
+}
+
+case "${1:-}" in
+    start)
+        start_app
+        exit $?
+        ;;
+    stop)
+        stop_app
+        exit $?
+        ;;
+    restart)
+        stop_app
+        start_app
+        exit $?
+        ;;
+    status)
+        if pid_alive "$(read_pid || true)"; then
+            exit 0
+        fi
+        exit 3
+        ;;
+    *)
+        echo "usage: main [start|stop|restart|status]" >&2
+        exit 1
+        ;;
+esac

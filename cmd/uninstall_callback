@@ -1,0 +1,6 @@
+#!/bin/bash
+# 卸载后清理进程号文件，保留日志便于排查。
+set -u
+VAR_DIR="${TRIM_PKGVAR:-/tmp/fn-browser}"
+rm -f "$VAR_DIR/fn-browser.pid" 2>/dev/null || true
+exit 0
